@@ -58,7 +58,7 @@ const CheckoutPage = () => {
           <div className="w-16 h-[2px] bg-ornix-blue mx-auto mb-10" />
           <Link
             to="/"
-            className="inline-flex items-center gap-2 bg-ornix-blue px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors"
+            className="inline-flex items-center gap-2 bg-ornix-blue px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors"
           >
             Return to ORNIX <ArrowRight size={14} />
           </Link>
@@ -152,7 +152,7 @@ const CheckoutPage = () => {
                     </div>
                   ))}
                 </div>
-                <button type="submit" className="self-end flex items-center gap-3 bg-ornix-blue px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors">
+                <button type="submit" className="self-end flex items-center gap-3 bg-ornix-blue px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors">
                   Continue to Payment <ArrowRight size={14} />
                 </button>
               </motion.form>
@@ -240,7 +240,7 @@ const CheckoutPage = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 flex items-center justify-center gap-3 bg-ornix-blue py-4 text-xs font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors disabled:opacity-60"
+                    className="flex-1 flex items-center justify-center gap-3 bg-ornix-blue py-4 text-xs font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors disabled:opacity-60"
                   >
                     {loading ? <span className="animate-pulse">Processing Order...</span> : <><ShieldCheck size={14} /> Place Order — ₹{grandTotal.toLocaleString('en-IN')}</>}
                   </button>

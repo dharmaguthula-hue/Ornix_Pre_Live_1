@@ -58,11 +58,11 @@ const LoginPage = () => {
 
         <div className="relative z-10 text-center px-12">
           <div className="flex justify-center mb-8">
-            <img src="/assets/Logo.png" alt="ORNIX" className="w-20 h-20 object-contain filter drop-shadow-[0_0_30px_rgba(0,102,255,0.8)]" />
+            <img src="/assets/Logo.png" alt="ORNIX" className="w-20 h-20 object-contain filter drop-shadow-[0_0_30px_rgba(191,199,213,0.65)]" />
           </div>
           <h2 className="text-6xl font-black tracking-tighter mb-4"
             style={{
-              background: 'linear-gradient(135deg, #ffffff 0%, #0066FF 50%, #ffffff 100%)',
+              background: 'linear-gradient(135deg, #ffffff 0%, #BFC7D5 50%, #ffffff 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}
@@ -180,7 +180,7 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-ornix-blue py-4 flex items-center justify-center gap-3 text-sm font-bold tracking-widest uppercase hover:bg-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              className="w-full bg-ornix-blue py-4 flex items-center justify-center gap-3 text-sm font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {loading ? (
                 <span className="animate-pulse">Processing...</span>
@@ -195,7 +195,7 @@ const LoginPage = () => {
 
           <p className="text-center text-xs text-gray-600 mt-8">
             {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
-            <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')} className="text-ornix-blue hover:text-blue-400 transition-colors">
+            <button onClick={() => setMode(mode === 'login' ? 'signup' : 'login')} className="text-ornix-blue hover:text-white transition-colors">
               {mode === 'login' ? 'Create one →' : 'Sign in →'}
             </button>
           </p>

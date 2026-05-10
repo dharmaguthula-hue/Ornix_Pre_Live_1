@@ -11,7 +11,7 @@ export default {
           black: '#000000',
           graphite: '#1A1A1A',
           chrome: '#E5E5E5',
-          blue: '#0066FF', // Electric Blue as per blueprint
+          blue: '#BFC7D5', // Steel accent for UI text and controls
         }
       },
       fontFamily: {

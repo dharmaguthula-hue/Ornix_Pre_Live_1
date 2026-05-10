@@ -87,7 +87,7 @@ const AboutPage = () => (
           <p className="text-gray-500 mb-8 text-sm">Ready to acquire your masterpiece?</p>
           <Link
             to="/collections/divine-icons"
-            className="inline-flex items-center gap-3 bg-ornix-blue px-10 py-4 text-sm font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors"
+            className="inline-flex items-center gap-3 bg-ornix-blue px-10 py-4 text-sm font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors"
           >
             Explore Collections <ArrowRight size={14} />
           </Link>

@@ -73,7 +73,7 @@ const ContactPage = () => {
                       className="bg-transparent border border-white/10 px-5 py-4 text-sm text-white placeholder-gray-700 outline-none focus:border-ornix-blue transition-colors resize-none"
                     />
                   </div>
-                  <button type="submit" className="flex items-center justify-center gap-3 bg-ornix-blue py-4 text-xs font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors">
+                  <button type="submit" className="flex items-center justify-center gap-3 bg-ornix-blue py-4 text-xs font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors">
                     <Send size={14} /> Send Message
                   </button>
                 </form>

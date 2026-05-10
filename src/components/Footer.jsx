@@ -35,7 +35,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
-              <img src="/assets/Logo.png" alt="ORNIX" className="w-8 h-8 object-contain filter drop-shadow-[0_0_10px_rgba(0,102,255,0.7)]" />
+              <img src="/assets/Logo.png" alt="ORNIX" className="w-8 h-8 object-contain filter drop-shadow-[0_0_10px_rgba(191,199,213,0.55)]" />
               <div>
                 <p className="text-base font-bold tracking-[0.3em]">ORNIX</p>
                 <p className="text-[8px] text-ornix-blue tracking-[0.25em] uppercase">Original By Design</p>

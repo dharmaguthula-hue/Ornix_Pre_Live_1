@@ -81,7 +81,7 @@ const ProductPage = () => {
               className="flex flex-col justify-between py-4"
             >
               <div>
-                <span className="text-[10px] tracking-[0.4em] uppercase mb-4 block" style={{ color: collection?.accentColor || '#0066FF' }}>
+                <span className="text-[10px] tracking-[0.4em] uppercase mb-4 block" style={{ color: collection?.accentColor || '#BFC7D5' }}>
                   {collection?.title || 'ORNIX'}
                 </span>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tighter leading-none mb-4">{product.name}</h1>
@@ -148,7 +148,7 @@ const ProductPage = () => {
                   <button
                     onClick={handleAdd}
                     className={`flex-1 py-4 flex items-center justify-center gap-3 text-sm font-bold tracking-widest uppercase transition-all duration-300 ${
-                      added ? 'bg-green-600' : 'bg-ornix-blue hover:bg-blue-600'
+                      added ? 'bg-green-600' : 'bg-ornix-blue hover:bg-ornix-blue/80'
                     }`}
                   >
                     <ShoppingBag size={16} />

@@ -7,8 +7,9 @@ import { ArrowRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FRAME_COUNT = 40;
-const currentFrame = (i) => `/Ornix_Anim/ezgif-frame-${String(i + 1).padStart(3, '0')}.jpg`;
+const FRAME_COUNT = 218;
+const FRAME_PATH = '/Ornix_Video_Final';
+const currentFrame = (i) => `${FRAME_PATH}/Ornix_Video${String(i).padStart(3, '0')}.png`;
 
 const Hero = () => {
   const containerRef = useRef(null);
@@ -103,7 +104,7 @@ const Hero = () => {
       {/* Frame sequence canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute -inset-px w-[calc(100%+2px)] h-[calc(100%+2px)] object-cover"
         style={{ objectFit: 'cover' }}
       />
 
@@ -177,7 +178,7 @@ const Hero = () => {
         >
           <Link
             to="/collections/divine-icons"
-            className="group flex items-center gap-3 bg-ornix-blue px-8 py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-blue-600 transition-all duration-300"
+            className="group flex items-center gap-3 bg-ornix-blue px-8 py-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-ornix-blue/80 transition-all duration-300"
           >
             Begin Your Journey
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

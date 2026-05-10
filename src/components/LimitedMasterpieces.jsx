@@ -1,124 +1,139 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Heart, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Heart, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { getSignatureSeries, getDivineLegacy } from '../data/products';
+import { getDivineLegacy, getSignatureSeries } from '../data/products';
 
 const badgeColors = {
-  SIGNATURE: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
-  CYBER: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
-  DIVINE: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-  LEGACY: 'bg-ornix-blue/20 text-ornix-blue border-ornix-blue/30',
-  BESTSELLER: 'bg-green-500/20 text-green-400 border-green-500/30',
-  COLLECTOR: 'bg-slate-500/20 text-slate-400 border-slate-500/30',
-  LUXURY: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
-  'ULTRA LIMITED': 'bg-red-500/20 text-red-400 border-red-500/30',
-  NEW: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
-  CUSTOM: 'bg-ornix-blue/20 text-ornix-blue border-ornix-blue/30',
-  COMMISSION: 'bg-ornix-blue/20 text-ornix-blue border-ornix-blue/30',
+  SIGNATURE: 'border-[#c99b55]/40 text-[#d7b06b] bg-[#c99b55]/10',
+  CYBER: 'border-[#a577ff]/40 text-[#b995ff] bg-[#a577ff]/10',
+  DIVINE: 'border-[#d7b06b]/40 text-[#d7b06b] bg-[#d7b06b]/10',
+  LEGACY: 'border-white/20 text-gray-200 bg-white/5',
+  BESTSELLER: 'border-[#8adf9b]/40 text-[#9ee6ad] bg-[#8adf9b]/10',
+  COLLECTOR: 'border-white/20 text-gray-300 bg-white/5',
+  LUXURY: 'border-[#d7b06b]/40 text-[#d7b06b] bg-[#d7b06b]/10',
+  'ULTRA LIMITED': 'border-red-400/40 text-red-300 bg-red-400/10',
+  NEW: 'border-white/20 text-gray-200 bg-white/5',
+  CUSTOM: 'border-white/20 text-gray-200 bg-white/5',
+  COMMISSION: 'border-white/20 text-gray-200 bg-white/5',
 };
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, index }) => {
   const { addItem, openCart } = useCart();
 
-  const handleAddToCart = (e) => {
-    e.stopPropagation();
+  const handleAddToCart = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     addItem(product);
     openCart();
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.7 }}
-      className="flex-shrink-0 w-[280px] md:w-[320px] group relative"
+    <motion.article
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.35 }}
+      className="group w-[230px] flex-none sm:w-[250px] lg:w-[270px]"
     >
       <Link to={`/product/${product.id}`} className="block">
-        {/* Image */}
-        <div className="relative aspect-[3/4] bg-[#0a0a0a] border border-white/5 overflow-hidden group-hover:border-white/15 transition-colors duration-500">
+        <div className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-[#050505]">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
-            onError={(e) => { e.target.style.display = 'none'; }}
+            loading="lazy"
+            className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-95"
+            onError={(event) => { event.currentTarget.style.display = 'none'; }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
 
-          {/* Badge */}
           {product.badge && (
-            <div className={`absolute top-4 left-4 px-2 py-1 border text-[9px] font-bold tracking-widest uppercase ${badgeColors[product.badge] || 'bg-white/10 text-white/60 border-white/10'}`}>
+            <span className={`absolute left-3 top-3 border px-2 py-1 text-[8px] font-bold uppercase tracking-[0.18em] ${badgeColors[product.badge] || 'border-white/10 bg-white/5 text-gray-400'}`}>
               {product.badge}
-            </div>
+            </span>
           )}
 
-          {/* Wishlist */}
-          <button className="absolute top-4 right-4 p-2 bg-black/50 rounded-full text-gray-500 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100">
-            <Heart size={14} />
+          <button
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center border border-white/10 bg-black/50 text-gray-400 transition-colors hover:border-white/30 hover:text-white"
+            aria-label="Add to wishlist"
+            onClick={(event) => event.preventDefault()}
+          >
+            <Heart size={13} />
           </button>
 
-          {/* Quick Add */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-            <button
-              onClick={handleAddToCart}
-              className="w-full bg-ornix-blue py-3 flex items-center justify-center gap-2 text-xs font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors"
-            >
-              <ShoppingBag size={12} /> Add to Cart
-            </button>
-          </div>
-
-          {/* Hover glow */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-            style={{ boxShadow: 'inset 0 0 40px rgba(0,102,255,0.1)' }}
-          />
+          <button
+            onClick={handleAddToCart}
+            className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center border border-white/20 bg-black/70 text-gray-200 opacity-0 transition-all duration-300 hover:bg-white hover:text-black group-hover:opacity-100"
+            aria-label={`Add ${product.name} to cart`}
+          >
+            <ShoppingBag size={13} />
+          </button>
         </div>
 
-        {/* Info */}
-        <div className="pt-4 px-1">
-          <h3 className="text-sm font-bold tracking-tight group-hover:text-ornix-blue transition-colors duration-300">
+        <div className="border-x border-b border-white/10 bg-black px-3 py-3">
+          <h3 className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-gray-100 transition-colors group-hover:text-white">
             {product.name}
           </h3>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-2">{product.tagline}</p>
-          <div className="flex items-center justify-between">
-            <span className="text-base font-bold text-white">₹{product.price.toLocaleString('en-IN')}</span>
-            <span className="text-[9px] text-gray-600 uppercase tracking-wider">{product.edition}</span>
+          <p className="mt-1 truncate text-[9px] uppercase tracking-[0.16em] text-gray-500">{product.tagline}</p>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <span className="text-[12px] font-bold text-white">INR {product.price.toLocaleString('en-IN')}</span>
+            <span className="text-[8px] uppercase tracking-[0.12em] text-gray-600">{product.edition}</span>
           </div>
         </div>
       </Link>
-    </motion.div>
+    </motion.article>
   );
 };
 
-const ProductRow = ({ title, subtitle, products, viewAllHref }) => {
+const ProductSection = ({ num, title, subtitle, products, href }) => {
+  const ref = useRef(null);
   const rowRef = useRef(null);
 
+  const scrollRow = (direction) => {
+    rowRef.current?.scrollBy({
+      left: direction * 620,
+      behavior: 'smooth',
+    });
+  };
+
   return (
-    <div className="mb-24">
-      <div className="flex items-end justify-between mb-10 px-6 lg:px-16">
-        <div>
-          <span className="text-[10px] text-ornix-blue uppercase tracking-[0.4em] block mb-2">{subtitle}</span>
-          <h3 className="text-3xl md:text-4xl font-bold tracking-tighter">{title}</h3>
-        </div>
-        <Link
-          to={viewAllHref}
-          className="hidden md:flex items-center gap-2 text-xs text-gray-500 uppercase tracking-widest hover:text-ornix-blue transition-colors group"
-        >
+    <div ref={ref} className="grid gap-8 border-b border-white/10 py-12 lg:grid-cols-[260px_1fr] lg:gap-10 lg:px-10">
+      <div className="px-6 lg:px-0">
+        <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.32em] text-gray-500">{num}</span>
+        <h3 className="mb-5 text-3xl font-bold uppercase leading-none tracking-[0.08em] text-gray-100 md:text-5xl">
+          {title}
+        </h3>
+        <p className="mb-8 max-w-[220px] text-sm leading-6 text-gray-400">{subtitle}</p>
+        <Link to={href} className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-gray-300 hover:text-white">
           View All
-          <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+          <ArrowRight size={13} />
         </Link>
       </div>
 
-      {/* Scrollable Row */}
-      <div
-        ref={rowRef}
-        className="flex gap-6 overflow-x-auto pb-6 px-6 lg:px-16 scrollbar-hide"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      >
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
+      <div className="group/row relative min-w-0">
+        <div ref={rowRef} className="flex gap-4 overflow-x-auto px-6 pb-5 scrollbar-hide lg:px-0">
+          {products.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollRow(-1)}
+          className="absolute left-7 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/70 text-gray-300 opacity-0 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:text-white group-hover/row:opacity-100 group-focus-within/row:opacity-100 lg:flex"
+          aria-label={`Scroll ${title} left`}
+        >
+          <ArrowLeft size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollRow(1)}
+          className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/70 text-gray-300 opacity-0 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:text-white group-hover/row:opacity-100 group-focus-within/row:opacity-100 lg:flex"
+          aria-label={`Scroll ${title} right`}
+        >
+          <ArrowRight size={16} />
+        </button>
       </div>
     </div>
   );
@@ -129,69 +144,24 @@ const LimitedMasterpieces = () => {
   const divineLegacy = getDivineLegacy();
 
   return (
-    <section id="masterpieces" className="relative py-24 bg-black overflow-hidden">
-      {/* Background watermark */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-        <span className="text-[18vw] font-black text-white/[0.015] tracking-tighter whitespace-nowrap">
-          MASTERPIECES
-        </span>
+    <section id="masterpieces" className="relative overflow-hidden border-y border-white/10 bg-black">
+      <div className="mx-auto max-w-[1480px]">
+        <ProductSection
+          num="SIGNATURE SERIES"
+          title="SIGNATURE SERIES"
+          subtitle="Exclusive creations released in limited numbers."
+          products={signatureSeries}
+          href="/collections/divine-icons"
+        />
+
+        <ProductSection
+          num="DIVINE LEGACY"
+          title="MYTHIC ICONS"
+          subtitle="Mythological icons reimagined with futuristic detail."
+          products={divineLegacy}
+          href="/collections/divine-icons"
+        />
       </div>
-
-      {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-ornix-blue/5 blur-[120px] pointer-events-none" />
-
-      {/* Header */}
-      <div className="text-center mb-20 px-6">
-        <motion.span
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-ornix-blue tracking-[0.4em] text-xs uppercase mb-4 block"
-        >
-          Exclusive Collection
-        </motion.span>
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-5xl md:text-7xl font-bold tracking-tighter mb-6"
-        >
-          LIMITED MASTERPIECES
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-gray-500 max-w-xl mx-auto text-sm leading-relaxed"
-        >
-          Each piece is a singular expression of future-tech luxury, engineered for those who demand the original.
-        </motion.p>
-      </div>
-
-      {/* Row 1 — Signature Series */}
-      <ProductRow
-        title="SIGNATURE SERIES"
-        subtitle="Exclusive creations released in limited numbers"
-        products={signatureSeries}
-        viewAllHref="/collections/divine-icons"
-      />
-
-      {/* Divider */}
-      <div className="flex items-center gap-6 px-6 lg:px-16 mb-20">
-        <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        <img src="/assets/Logo.png" alt="ORNIX" className="w-8 h-8 object-contain opacity-30 filter drop-shadow-[0_0_8px_rgba(0,102,255,0.5)]" />
-        <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      </div>
-
-      {/* Row 2 — Divine Legacy */}
-      <ProductRow
-        title="DIVINE LEGACY"
-        subtitle="Mythological icons reimagined with futuristic detail"
-        products={divineLegacy}
-        viewAllHref="/collections/divine-icons"
-      />
     </section>
   );
 };

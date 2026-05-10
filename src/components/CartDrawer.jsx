@@ -136,7 +136,7 @@ const CartDrawer = () => {
                 <p className="text-[10px] text-gray-600 tracking-wider">Shipping & taxes calculated at checkout</p>
                 <button
                   onClick={handleCheckout}
-                  className="w-full bg-ornix-blue py-4 flex items-center justify-center gap-2 text-xs font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors"
+                  className="w-full bg-ornix-blue py-4 flex items-center justify-center gap-2 text-xs font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors"
                 >
                   Proceed to Checkout <ArrowRight size={14} />
                 </button>

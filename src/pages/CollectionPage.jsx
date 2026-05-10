@@ -22,7 +22,7 @@ const badgeColors = {
   COLLECTOR: 'bg-slate-500/20 text-slate-400 border-slate-500/30',
   LUXURY: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
   'ULTRA LIMITED': 'bg-red-500/20 text-red-400 border-red-500/30',
-  NEW: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+  NEW: 'bg-white/10 text-gray-200 border-white/20',
   CUSTOM: 'bg-ornix-blue/20 text-ornix-blue border-ornix-blue/30',
   COMMISSION: 'bg-ornix-blue/20 text-ornix-blue border-ornix-blue/30',
 };
@@ -154,7 +154,7 @@ const CollectionPage = () => {
                     <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                       <button
                         onClick={(e) => { e.preventDefault(); handleAdd(product); }}
-                        className="w-full bg-ornix-blue py-3 flex items-center justify-center gap-2 text-[11px] font-bold tracking-widest uppercase hover:bg-blue-600 transition-colors"
+                        className="w-full bg-ornix-blue py-3 flex items-center justify-center gap-2 text-[11px] font-bold tracking-widest uppercase hover:bg-ornix-blue/80 transition-colors"
                       >
                         <ShoppingBag size={12} /> Add to Cart
                       </button>

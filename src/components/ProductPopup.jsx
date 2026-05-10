@@ -89,7 +89,7 @@ const ProductPopup = ({ isOpen, onClose, product }) => {
                   <span className="text-gray-500 uppercase tracking-widest text-xs">Acquisition Price</span>
                   <span className="text-3xl font-bold">${product.price}</span>
                 </div>
-                <button className="w-full bg-ornix-blue py-5 flex items-center justify-center gap-3 hover:bg-blue-700 transition-all font-bold tracking-widest uppercase text-sm">
+                <button className="w-full bg-ornix-blue py-5 flex items-center justify-center gap-3 hover:bg-ornix-blue/80 transition-all font-bold tracking-widest uppercase text-sm">
                   <ShoppingCart size={18} />
                   Add to Vault
                 </button>

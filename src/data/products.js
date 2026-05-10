@@ -37,7 +37,7 @@ export const collections = {
     title: 'FORGE STUDIO',
     subtitle: '04 — Custom Creations',
     description: 'Your vision. Our creation. Custom designed future-crafted creations engineered to be remembered. Every custom piece is a singular expression of who you are.',
-    accentColor: '#0066FF',
+    accentColor: '#BFC7D5',
     bgColor: 'from-blue-950/60 to-black',
     image: '/assets/WhatsApp Image 2026-05-07 at 11.50.58 PM (1).jpeg',
   },

@@ -44,8 +44,8 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          isScrolled ? 'bg-black/80 backdrop-blur-xl border-b border-white/5 py-3' : 'py-5'
+        className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 xl:left-20 xl:w-[calc(100%-5rem)] ${
+          isScrolled ? 'bg-black/80 backdrop-blur-xl py-3' : 'py-5'
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-6 flex items-center justify-between">
@@ -54,7 +54,7 @@ const Navbar = () => {
             <img
               src="/assets/Logo.png"
               alt="ORNIX"
-              className="w-8 h-8 object-contain filter drop-shadow-[0_0_8px_rgba(0,102,255,0.6)] group-hover:drop-shadow-[0_0_16px_rgba(0,102,255,0.9)] transition-all"
+              className="w-8 h-8 object-contain filter drop-shadow-[0_0_8px_rgba(191,199,213,0.45)] group-hover:drop-shadow-[0_0_16px_rgba(191,199,213,0.72)] transition-all"
             />
             <div className="flex flex-col leading-none">
               <span className="text-lg font-bold tracking-[0.3em] text-white">ORNIX</span>

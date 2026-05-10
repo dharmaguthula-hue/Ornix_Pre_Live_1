@@ -1,195 +1,124 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Gem, Layers3, Sparkles, Wrench } from 'lucide-react';
 
 const worlds = [
   {
     id: 'divine',
     num: '01',
     title: 'DIVINE ICONS',
-    subtitle: 'Spiritual Artifacts',
-    description: 'Spiritual artifacts and cinematic mythological creations carrying divine energy and timeless stories.',
+    description: 'Spiritual artifacts and cinematic mythological creations that carry divine energy and timeless stories.',
     image: '/assets/WhatsApp Image 2026-05-07 at 11.50.59 PM.jpeg',
-    accentColor: '#f5a623',
-    bgGradient: 'from-yellow-950/50',
+    accentColor: '#c99b55',
     href: '/collections/divine-icons',
-    alignRight: false,
-    clipPath: 'polygon(0 0, 100% 0, 100% 88%, 0 100%)',
+    Icon: Sparkles,
   },
   {
     id: 'cyber',
     num: '02',
     title: 'CYBER RELICS',
-    subtitle: 'Futuristic Artifacts',
-    description: 'Futuristic jewelry, cyberpunk accessories, engineered fashion objects designed to impress.',
+    description: 'Futuristic jewelry, cyberpunk accessories, and engineered fashion objects built to stand out.',
     image: '/assets/cyber_shiva_mask.png',
-    accentColor: '#8b5cf6',
-    bgGradient: 'from-purple-950/50',
+    accentColor: '#a577ff',
     href: '/collections/cyber-relics',
-    alignRight: true,
-    clipPath: 'polygon(0 6%, 100% 0, 100% 94%, 0 100%)',
+    Icon: Gem,
+    reverse: true,
   },
   {
     id: 'living',
     num: '03',
     title: 'LIVING SPACES',
-    subtitle: 'Ambient Luxury',
-    description: 'Interior statement pieces, moon decor, luxury ambient objects that elevate your space.',
+    description: 'Interior statement pieces, moon decor, and luxury ambient objects that elevate your space.',
     image: '/assets/moon_lamp_luxury.png',
-    accentColor: '#94a3b8',
-    bgGradient: 'from-slate-900/50',
+    accentColor: '#b5d78d',
     href: '/collections/living-spaces',
-    alignRight: false,
-    clipPath: 'polygon(0 0, 100% 6%, 100% 100%, 0 94%)',
+    Icon: Layers3,
   },
   {
     id: 'forge',
     num: '04',
     title: 'FORGE STUDIO',
-    subtitle: 'Custom Creations',
-    description: 'Your vision. Our creation. Custom designed future-crafted creations engineered to be remembered.',
+    description: 'Your vision, engineered into a custom future-crafted creation designed to be remembered.',
     image: '/assets/WhatsApp Image 2026-05-07 at 11.50.58 PM (1).jpeg',
-    accentColor: '#0066FF',
-    bgGradient: 'from-blue-950/50',
+    accentColor: '#BFC7D5',
     href: '/collections/forge-studio',
-    alignRight: true,
-    clipPath: 'polygon(0 6%, 100% 0, 100% 100%, 0 100%)',
+    Icon: Wrench,
+    reverse: true,
   },
 ];
 
-const WorldPanel = ({ world, index }) => {
+const WorldBand = ({ world }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
-  const textX = useTransform(
-    scrollYProgress,
-    [0, 0.4],
-    [world.alignRight ? -50 : 50, 0]
-  );
-  const textOpacity = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-9%', '9%']);
+  const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.07, 1, 1.07]);
+  const copyY = useTransform(scrollYProgress, [0, 0.5, 1], [36, 0, -22]);
+  const Icon = world.Icon;
 
   return (
-    <div
+    <article
       ref={ref}
-      className="relative min-h-screen flex items-center overflow-hidden"
       id={world.id}
+      className="group relative overflow-hidden border-b border-white/10 bg-black"
     >
-      {/* Background image with parallax */}
-      <motion.div className="absolute inset-0 z-0" style={{ y: imgY }}>
-        <img
-          src={world.image}
-          alt={world.title}
-          className="w-full h-full object-cover opacity-40"
-          loading="lazy"
-          onError={(e) => { e.target.style.display = 'none'; }}
-        />
-      </motion.div>
+      <div className={`grid min-h-[420px] grid-cols-1 lg:grid-cols-2 ${world.reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+        <div className="relative min-h-[300px] overflow-hidden">
+          <motion.img
+            src={world.image}
+            alt={world.title}
+            loading="lazy"
+            style={{ y: imageY, scale: imageScale }}
+            className="absolute -inset-y-8 left-0 h-[calc(100%+64px)] w-full object-cover opacity-70 saturate-[0.92] transition-opacity duration-700 group-hover:opacity-90"
+            onError={(event) => { event.currentTarget.style.display = 'none'; }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/20 to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+          <div
+            className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+            style={{ boxShadow: `inset 0 0 110px ${world.accentColor}26` }}
+          />
+        </div>
 
-      {/* Gradient overlays */}
-      <div className={`absolute inset-0 z-[1] bg-gradient-to-${world.alignRight ? 'l' : 'r'} ${world.bgGradient} via-black/70 to-black/90`} />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/30 via-transparent to-black/30" />
-
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-16">
-        <div className={`flex flex-col ${world.alignRight ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 lg:gap-24`}>
-
-          {/* Image card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-1/2 relative group"
-          >
-            <div
-              className="relative aspect-[4/5] overflow-hidden"
-              style={{ boxShadow: `0 0 80px ${world.accentColor}20, 0 0 160px ${world.accentColor}10` }}
-            >
-              <img
-                src={world.image}
-                alt={world.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                onError={(e) => { e.target.style.display = 'none'; }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              {/* Number badge */}
-              <div
-                className="absolute top-6 left-6 w-12 h-12 flex items-center justify-center border"
-                style={{ borderColor: world.accentColor, color: world.accentColor }}
-              >
-                <span className="text-xs font-bold tracking-wider">{world.num}</span>
-              </div>
+        <div className="relative flex min-h-[360px] items-center px-6 py-14 md:px-12 lg:px-20">
+          <motion.div style={{ y: copyY }} className="max-w-md">
+            <div className="mb-5 flex items-center gap-4">
+              <Icon size={28} style={{ color: world.accentColor }} />
+              <span className="text-sm font-semibold tracking-[0.28em] text-gray-400">{world.num}</span>
             </div>
-          </motion.div>
 
-          {/* Text */}
-          <motion.div
-            style={{ x: textX, opacity: textOpacity }}
-            className="w-full lg:w-1/2 flex flex-col"
-          >
-            <span className="text-xs tracking-[0.4em] uppercase mb-4 block font-medium" style={{ color: world.accentColor }}>
-              {world.num} / {world.subtitle}
-            </span>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-6 text-white">
+            <h2
+              className="mb-7 bg-gradient-to-r from-white via-gray-300 to-gray-600 bg-clip-text text-4xl font-bold uppercase leading-none tracking-[0.08em] text-transparent md:text-6xl"
+              style={{
+                textShadow: `0 0 28px ${world.accentColor}33`,
+              }}
+            >
               {world.title}
             </h2>
-            <div className="w-12 h-[2px] mb-8" style={{ background: world.accentColor }} />
-            <p className="text-gray-400 text-lg leading-relaxed mb-10 max-w-md">
+
+            <p className="mb-9 text-sm leading-7 text-gray-300 md:text-base">
               {world.description}
             </p>
+
             <Link
               to={world.href}
-              className="self-start group flex items-center gap-4 border px-8 py-4 text-xs font-bold tracking-widest uppercase transition-all duration-300 hover:text-white"
-              style={{ borderColor: `${world.accentColor}50`, color: world.accentColor }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = world.accentColor;
-                e.currentTarget.style.borderColor = world.accentColor;
-                e.currentTarget.style.color = '#ffffff';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent';
-                e.currentTarget.style.borderColor = `${world.accentColor}50`;
-                e.currentTarget.style.color = world.accentColor;
-              }}
+              className="inline-flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.28em] text-white/80 transition-colors hover:text-white"
             >
               Explore Collection
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={14} style={{ color: world.accentColor }} />
             </Link>
           </motion.div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
 const DiagonalWorlds = () => {
   return (
-    <section className="relative bg-black">
-      {/* Section header */}
-      <div className="py-24 text-center px-6">
-        <motion.span
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-ornix-blue tracking-[0.4em] text-xs uppercase mb-4 block"
-        >
-          Explore The Multiverse
-        </motion.span>
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-5xl md:text-8xl font-bold tracking-tighter"
-        >
-          THE FOUR WORLDS
-        </motion.h2>
-      </div>
-
-      {/* World panels */}
-      {worlds.map((world, index) => (
-        <WorldPanel key={world.id} world={world} index={index} />
+    <section className="relative border-t border-white/10 bg-black">
+      {worlds.map((world) => (
+        <WorldBand key={world.id} world={world} />
       ))}
     </section>
   );
